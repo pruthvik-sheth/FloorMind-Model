@@ -1,0 +1,65 @@
+# FloorMind Base Configuration
+# All model-specific configs inherit/override these defaults
+
+# ── Data ──────────────────────────────────────────────────
+data:
+  dataset_dir: "data/raw/images"          # folder of image + .txt caption pairs
+  metadata_file: "data/processed/cubicasa5k_full.csv"
+  resolution: 512
+  max_samples: null                        # null = use all
+  num_workers: 0
+  pin_memory: true
+
+# ── LoRA ──────────────────────────────────────────────────
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - "to_q"
+    - "to_k"
+    - "to_v"
+    - "to_out.0"
+    - "proj_in"
+    - "proj_out"
+  train_text_encoder: false
+
+# ── Training ──────────────────────────────────────────────
+training:
+  num_epochs: 20
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_ratio: 0.05
+  lr_scheduler: "cosine"                  # cosine | linear | one_cycle
+  mixed_precision: "fp16"                 # fp16 | bf16 | fp32
+  gradient_checkpointing: true
+  use_xformers: true
+  seed: 42
+
+# ── Diffusion ─────────────────────────────────────────────
+diffusion:
+  num_train_timesteps: 1000
+  prediction_type: "epsilon"
+  beta_start: 0.00085
+  beta_end: 0.012
+
+# ── Checkpointing ─────────────────────────────────────────
+checkpoint:
+  save_steps: 500
+  logging_steps: 50
+  validation_epochs: 2
+  save_total_limit: 3
+  output_dir: "experiments"               # runs saved under experiments/<run_name>/
+
+# ── Inference ─────────────────────────────────────────────
+inference:
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  validation_prompts:
+    - "architectural floor plan, modern studio apartment with open kitchen, detailed blueprint"
+    - "architectural floor plan, two bedroom house with garage, professional drawing"
+    - "architectural floor plan, luxury penthouse with balcony, clean lines"
+    - "architectural floor plan, contemporary office space with meeting rooms"

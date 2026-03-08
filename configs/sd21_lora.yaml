@@ -1,0 +1,25 @@
+# FloorMind — Stable Diffusion 2.1 + LoRA
+# Good balance of quality vs memory. Works on T4 (16GB VRAM).
+
+defaults:
+  - base
+
+model:
+  name: "stabilityai/stable-diffusion-2-1"
+  type: "sd"
+
+data:
+  resolution: 512
+
+lora:
+  rank: 16
+  alpha: 32
+
+training:
+  num_epochs: 15
+  batch_size: 2
+  learning_rate: 5.0e-5
+  mixed_precision: "fp16"
+
+checkpoint:
+  output_dir: "experiments/sd21_lora"

@@ -1,0 +1,37 @@
+# FloorMind — SDXL 1.0 + LoRA (PRIMARY CONFIG)
+# Stable Diffusion XL: 2.6B params, dual text encoders, 1024x1024 native
+# Recommended GPU: A100 40GB+
+
+defaults:
+  - base
+
+model:
+  name: "stabilityai/stable-diffusion-xl-base-1.0"
+  type: "sdxl"
+
+data:
+  resolution: 512                          # 512 for speed; 1024 for best quality
+
+lora:
+  rank: 16
+  alpha: 16
+  dropout: 0.0
+  target_modules:
+    - "to_q"
+    - "to_k"
+    - "to_v"
+    - "to_out.0"
+    - "add_k_proj"
+    - "add_v_proj"
+  train_text_encoder: false                # set true to also LoRA the text encoders
+
+training:
+  num_epochs: 20
+  batch_size: 1                            # SDXL is large; increase if VRAM allows
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-4
+  mixed_precision: "bf16"                  # bf16 preferred on A100
+  use_8bit_adam: true
+
+checkpoint:
+  output_dir: "experiments/sdxl_lora"

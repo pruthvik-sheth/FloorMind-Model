@@ -1,0 +1,25 @@
+# FloorMind — Stable Diffusion 1.5 + LoRA
+# Lightest option. Runs on free Colab T4. Fastest iteration.
+
+defaults:
+  - base
+
+model:
+  name: "sd-legacy/stable-diffusion-v1-5"
+  type: "sd"
+
+data:
+  resolution: 512
+
+lora:
+  rank: 16
+  alpha: 32
+
+training:
+  num_epochs: 20
+  batch_size: 4                            # Can fit larger batch on T4 with SD 1.5
+  learning_rate: 5.0e-5
+  mixed_precision: "fp16"
+
+checkpoint:
+  output_dir: "experiments/sd15_lora"
